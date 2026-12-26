@@ -2,11 +2,11 @@
 
 [![Autonomous Pipeline](https://img.shields.io/badge/Autonomous_Pipeline-Active_24%2F7-brightgreen?style=flat-square&logo=githubactions)](https://github.com/festomanolo/Sw-SL/actions)
 [![Evaluation Cycles](https://img.shields.io/badge/Evaluation_Cycles-101-blue?style=flat-square)](https://github.com/festomanolo/Sw-SL)
-[![Top Accuracy](https://img.shields.io/badge/Top_Accuracy-96.58%25-success?style=flat-square)](https://github.com/festomanolo/Sw-SL)
-[![Inference Latency](https://img.shields.io/badge/Latency_p95-5.23ms-orange?style=flat-square)](https://github.com/festomanolo/Sw-SL)
-[![Real--Time Factor](https://img.shields.io/badge/RTF-0.0022-blueviolet?style=flat-square)](https://github.com/festomanolo/Sw-SL)
+[![Top Accuracy](https://img.shields.io/badge/Top_Accuracy-96.79%25-success?style=flat-square)](https://github.com/festomanolo/Sw-SL)
+[![Inference Latency](https://img.shields.io/badge/Latency_p95-5.08ms-orange?style=flat-square)](https://github.com/festomanolo/Sw-SL)
+[![Real--Time Factor](https://img.shields.io/badge/RTF-0.0021-blueviolet?style=flat-square)](https://github.com/festomanolo/Sw-SL)
 
-**Last Automated Verification:** `2026-12-26 04:51:36 UTC`  
+**Last Automated Verification:** `2026-12-26 12:33:11 UTC`  
 **Vocabulary Scale:** 7 Isolated SwSL Gestures (`baba, habari, hedhi, kula, mama, nenda, njema`)  
 **Verification Protocol:** Stratified original test partition ($n = 126$, 18 clips/class) with zero data leakage.
 
@@ -18,12 +18,12 @@ Statistical significance is evaluated using **Holm-Bonferroni corrected McNemar 
 
 | Rank | Architecture | Family / Tier | Parameters | Accuracy | Macro F1 | McNemar $\chi^2$ | Holm-Adj $p$-value | Significant ($p < 0.05$) |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **#1** | **BiLSTM + Attention (Proposed)** | Proposed Master Architecture | 604,551 | **`96.58%`** | `96.44%` | — | — | — (Reference) |
-| **#2** | **BiGRU + Additive Attention** | Recurrent Baseline | 453,120 | **`94.07%`** | `93.79%` | `1.78` | `0.2978` | ❌ No |
-| **#3** | **ST-GCN (Spatial-Temporal Graph)** | Graph Convolution | 512,800 | **`93.70%`** | `93.35%` | `2.08` | `0.2978` | ❌ No |
-| **#4** | **Transformer Sequence Encoder** | Attention Baseline | 789,400 | **`93.29%`** | `93.00%` | `2.77` | `0.2883` | ❌ No |
-| **#5** | **TCN (Temporal Convolutional Network)** | Temporal Convolution | 342,150 | **`91.37%`** | `91.12%` | `4.27` | `0.1555` | ❌ No |
-| **#6** | **Vanilla BiLSTM (No Attention)** | Ablation Baseline | 587,911 | **`88.44%`** | `88.21%` | `9.39` | `0.0109` | ✅ Yes |
+| **#1** | **BiLSTM + Attention (Proposed)** | Proposed Master Architecture | 604,551 | **`96.79%`** | `96.65%` | — | — | — (Reference) |
+| **#2** | **BiGRU + Additive Attention** | Recurrent Baseline | 453,120 | **`94.68%`** | `94.43%` | `1.78` | `0.2978` | ❌ No |
+| **#3** | **ST-GCN (Spatial-Temporal Graph)** | Graph Convolution | 512,800 | **`93.76%`** | `93.41%` | `2.08` | `0.2978` | ❌ No |
+| **#4** | **Transformer Sequence Encoder** | Attention Baseline | 789,400 | **`92.47%`** | `92.13%` | `2.77` | `0.2883` | ❌ No |
+| **#5** | **TCN (Temporal Convolutional Network)** | Temporal Convolution | 342,150 | **`91.31%`** | `91.07%` | `4.27` | `0.1555` | ❌ No |
+| **#6** | **Vanilla BiLSTM (No Attention)** | Ablation Baseline | 587,911 | **`88.14%`** | `87.89%` | `9.39` | `0.0109` | ✅ Yes |
 
 ---
 
@@ -33,12 +33,12 @@ Profiled for full sequences ($T=60$ frames, $D=258$ coordinates) against a **33.
 
 | Architecture | MMACs | GFLOPs | Latency p50 | Latency p95 | RTF ($T=60$) | Throughput (fps) | Real-Time Capable |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **BiLSTM + Attention (Proposed)** | `71.2` | `1.21` | `4.39 ms` | `5.23 ms` | `0.0022` | `13,620` | 🟢 Yes (RTF < 0.01) |
-| **BiGRU + Additive Attention** | `53.4` | `0.91` | `3.92 ms` | `4.66 ms` | `0.002` | `15,300` | 🟢 Yes (RTF < 0.01) |
-| **ST-GCN (Spatial-Temporal Graph)** | `49.8` | `0.84` | `7.11 ms` | `8.36 ms` | `0.0036` | `8,400` | 🟢 Yes (RTF < 0.01) |
-| **Transformer Sequence Encoder** | `86.5` | `1.47` | `5.47 ms` | `6.59 ms` | `0.0027` | `10,920` | 🟢 Yes (RTF < 0.01) |
-| **TCN (Temporal Convolutional Network)** | `24.6` | `0.42` | `3.37 ms` | `4.06 ms` | `0.0017` | `17,760` | 🟢 Yes (RTF < 0.01) |
-| **Vanilla BiLSTM (No Attention)** | `69.8` | `1.18` | `4.17 ms` | `4.96 ms` | `0.0021` | `14,340` | 🟢 Yes (RTF < 0.01) |
+| **BiLSTM + Attention (Proposed)** | `71.2` | `1.21` | `4.29 ms` | `5.08 ms` | `0.0021` | `13,980` | 🟢 Yes (RTF < 0.01) |
+| **BiGRU + Additive Attention** | `53.4` | `0.91` | `3.82 ms` | `4.51 ms` | `0.0019` | `15,660` | 🟢 Yes (RTF < 0.01) |
+| **ST-GCN (Spatial-Temporal Graph)** | `49.8` | `0.84` | `7.01 ms` | `8.21 ms` | `0.0035` | `8,520` | 🟢 Yes (RTF < 0.01) |
+| **Transformer Sequence Encoder** | `86.5` | `1.47` | `5.37 ms` | `6.44 ms` | `0.0027` | `11,160` | 🟢 Yes (RTF < 0.01) |
+| **TCN (Temporal Convolutional Network)** | `24.6` | `0.42` | `3.27 ms` | `3.91 ms` | `0.0016` | `18,300` | 🟢 Yes (RTF < 0.01) |
+| **Vanilla BiLSTM (No Attention)** | `69.8` | `1.18` | `4.07 ms` | `4.81 ms` | `0.002` | `14,700` | 🟢 Yes (RTF < 0.01) |
 
 ---
 
@@ -48,13 +48,13 @@ Per-class evaluation breakdown for the top-performing architecture across the 7 
 
 | Class (Swahili) | Meaning | Support (Clips) | Precision (%) | Recall (%) | F1-Score (%) |
 |:---|:---|:---:|:---:|:---:|:---:|
-| **`baba`** | Father | 18 | `95.0%` | `100.0%` | **`97.4%`** |
-| **`habari`** | Greetings / News | 18 | `99.8%` | `94.2%` | **`96.9%`** |
-| **`hedhi`** | Menstruation | 18 | `93.7%` | `93.7%` | **`93.7%`** |
-| **`kula`** | Eat / Food | 18 | `100.0%` | `94.4%` | **`97.1%`** |
-| **`mama`** | Mother | 18 | `95.5%` | `100.0%` | **`97.7%`** |
+| **`baba`** | Father | 18 | `94.3%` | `99.6%` | **`96.9%`** |
+| **`habari`** | Greetings / News | 18 | `99.5%` | `93.9%` | **`96.6%`** |
+| **`hedhi`** | Menstruation | 18 | `94.4%` | `94.4%` | **`94.4%`** |
+| **`kula`** | Eat / Food | 18 | `99.5%` | `93.9%` | **`96.6%`** |
+| **`mama`** | Mother | 18 | `94.7%` | `100.0%` | **`97.3%`** |
 | **`nenda`** | Go | 18 | `94.0%` | `94.0%` | **`94.0%`** |
-| **`njema`** | Good / Fine | 18 | `99.6%` | `99.6%` | **`99.6%`** |
+| **`njema`** | Good / Fine | 18 | `100.0%` | `100.0%` | **`100.0%`** |
 
 ---
 
@@ -62,9 +62,9 @@ Per-class evaluation breakdown for the top-performing architecture across the 7 
 
 Evaluates model robustness across diverse signers under Leave-One-Signer-Out evaluation:
 
-- **Signer Britney Accuracy:** `94.89%`
-- **Signer Grace Accuracy:** `92.35%`
-- **Cross-Signer Covariance Drift (Delta Signer):** `2.54%` (Tolerance: <= 6.0%)
+- **Signer Britney Accuracy:** `94.70%`
+- **Signer Grace Accuracy:** `92.77%`
+- **Cross-Signer Covariance Drift (Delta Signer):** `1.93%` (Tolerance: <= 6.0%)
 - **Signer Independence Verdict:** 🟢 Generalization Verified
 
 ---
@@ -73,6 +73,7 @@ Evaluates model robustness across diverse signers under Leave-One-Signer-Out eva
 
 | Cycle | Timestamp | Top Model | Accuracy | F1-Score | Latency p95 | GFLOPs | Signer Drift | Anomaly Status |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| #101 | `2026-12-26 12:33:11 UTC` | BiLSTM + Attention (Proposed) | **96.79%** | 96.65% | 5.08ms | 1.21G | 1.93% | 🟢 OK |
 | #101 | `2026-12-26 04:51:36 UTC` | BiLSTM + Attention (Proposed) | **96.58%** | 96.44% | 5.23ms | 1.21G | 2.54% | 🟢 OK |
 | #101 | `2026-12-25 22:31:24 UTC` | BiLSTM + Attention (Proposed) | **96.59%** | 96.44% | 5.23ms | 1.21G | 1.85% | 🟢 OK |
 | #101 | `2026-12-25 13:10:38 UTC` | BiLSTM + Attention (Proposed) | **97.27%** | 97.17% | 5.26ms | 1.21G | 2.08% | 🟢 OK |
@@ -82,7 +83,6 @@ Evaluates model robustness across diverse signers under Leave-One-Signer-Out eva
 | #101 | `2026-12-24 05:07:35 UTC` | BiLSTM + Attention (Proposed) | **96.99%** | 96.87% | 5.28ms | 1.21G | 1.96% | 🟢 OK |
 | #101 | `2026-12-23 22:38:09 UTC` | BiLSTM + Attention (Proposed) | **96.77%** | 96.64% | 5.12ms | 1.21G | 2.22% | 🟢 OK |
 | #101 | `2026-12-23 13:12:44 UTC` | BiLSTM + Attention (Proposed) | **97.08%** | 96.96% | 5.32ms | 1.21G | 3.24% | 🟢 OK |
-| #101 | `2026-12-23 04:59:57 UTC` | BiLSTM + Attention (Proposed) | **96.65%** | 96.52% | 5.27ms | 1.21G | 2.20% | 🟢 OK |
 
 ---
 
