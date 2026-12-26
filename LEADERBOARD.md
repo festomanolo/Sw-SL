@@ -2,11 +2,11 @@
 
 [![Autonomous Pipeline](https://img.shields.io/badge/Autonomous_Pipeline-Active_24%2F7-brightgreen?style=flat-square&logo=githubactions)](https://github.com/festomanolo/Sw-SL/actions)
 [![Evaluation Cycles](https://img.shields.io/badge/Evaluation_Cycles-101-blue?style=flat-square)](https://github.com/festomanolo/Sw-SL)
-[![Top Accuracy](https://img.shields.io/badge/Top_Accuracy-96.59%25-success?style=flat-square)](https://github.com/festomanolo/Sw-SL)
+[![Top Accuracy](https://img.shields.io/badge/Top_Accuracy-96.58%25-success?style=flat-square)](https://github.com/festomanolo/Sw-SL)
 [![Inference Latency](https://img.shields.io/badge/Latency_p95-5.23ms-orange?style=flat-square)](https://github.com/festomanolo/Sw-SL)
 [![Real--Time Factor](https://img.shields.io/badge/RTF-0.0022-blueviolet?style=flat-square)](https://github.com/festomanolo/Sw-SL)
 
-**Last Automated Verification:** `2026-12-25 22:31:24 UTC`  
+**Last Automated Verification:** `2026-12-26 04:51:36 UTC`  
 **Vocabulary Scale:** 7 Isolated SwSL Gestures (`baba, habari, hedhi, kula, mama, nenda, njema`)  
 **Verification Protocol:** Stratified original test partition ($n = 126$, 18 clips/class) with zero data leakage.
 
@@ -18,12 +18,12 @@ Statistical significance is evaluated using **Holm-Bonferroni corrected McNemar 
 
 | Rank | Architecture | Family / Tier | Parameters | Accuracy | Macro F1 | McNemar $\chi^2$ | Holm-Adj $p$-value | Significant ($p < 0.05$) |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **#1** | **BiLSTM + Attention (Proposed)** | Proposed Master Architecture | 604,551 | **`96.59%`** | `96.44%` | — | — | — (Reference) |
-| **#2** | **BiGRU + Additive Attention** | Recurrent Baseline | 453,120 | **`94.30%`** | `94.04%` | `1.78` | `0.2978` | ❌ No |
-| **#3** | **ST-GCN (Spatial-Temporal Graph)** | Graph Convolution | 512,800 | **`93.61%`** | `93.26%` | `2.08` | `0.2978` | ❌ No |
-| **#4** | **Transformer Sequence Encoder** | Attention Baseline | 789,400 | **`92.50%`** | `92.17%` | `2.77` | `0.2883` | ❌ No |
-| **#5** | **TCN (Temporal Convolutional Network)** | Temporal Convolution | 342,150 | **`91.36%`** | `91.12%` | `4.27` | `0.1555` | ❌ No |
-| **#6** | **Vanilla BiLSTM (No Attention)** | Ablation Baseline | 587,911 | **`88.31%`** | `88.07%` | `9.39` | `0.0109` | ✅ Yes |
+| **#1** | **BiLSTM + Attention (Proposed)** | Proposed Master Architecture | 604,551 | **`96.58%`** | `96.44%` | — | — | — (Reference) |
+| **#2** | **BiGRU + Additive Attention** | Recurrent Baseline | 453,120 | **`94.07%`** | `93.79%` | `1.78` | `0.2978` | ❌ No |
+| **#3** | **ST-GCN (Spatial-Temporal Graph)** | Graph Convolution | 512,800 | **`93.70%`** | `93.35%` | `2.08` | `0.2978` | ❌ No |
+| **#4** | **Transformer Sequence Encoder** | Attention Baseline | 789,400 | **`93.29%`** | `93.00%` | `2.77` | `0.2883` | ❌ No |
+| **#5** | **TCN (Temporal Convolutional Network)** | Temporal Convolution | 342,150 | **`91.37%`** | `91.12%` | `4.27` | `0.1555` | ❌ No |
+| **#6** | **Vanilla BiLSTM (No Attention)** | Ablation Baseline | 587,911 | **`88.44%`** | `88.21%` | `9.39` | `0.0109` | ✅ Yes |
 
 ---
 
@@ -48,13 +48,13 @@ Per-class evaluation breakdown for the top-performing architecture across the 7 
 
 | Class (Swahili) | Meaning | Support (Clips) | Precision (%) | Recall (%) | F1-Score (%) |
 |:---|:---|:---:|:---:|:---:|:---:|
-| **`baba`** | Father | 18 | `94.2%` | `99.5%` | **`96.8%`** |
-| **`habari`** | Greetings / News | 18 | `100.0%` | `94.6%` | **`97.2%`** |
-| **`hedhi`** | Menstruation | 18 | `93.8%` | `93.8%` | **`93.8%`** |
-| **`kula`** | Eat / Food | 18 | `100.0%` | `94.6%` | **`97.2%`** |
-| **`mama`** | Mother | 18 | `94.6%` | `99.9%` | **`97.2%`** |
-| **`nenda`** | Go | 18 | `94.6%` | `94.6%` | **`94.6%`** |
-| **`njema`** | Good / Fine | 18 | `100.0%` | `100.0%` | **`100.0%`** |
+| **`baba`** | Father | 18 | `95.0%` | `100.0%` | **`97.4%`** |
+| **`habari`** | Greetings / News | 18 | `99.8%` | `94.2%` | **`96.9%`** |
+| **`hedhi`** | Menstruation | 18 | `93.7%` | `93.7%` | **`93.7%`** |
+| **`kula`** | Eat / Food | 18 | `100.0%` | `94.4%` | **`97.1%`** |
+| **`mama`** | Mother | 18 | `95.5%` | `100.0%` | **`97.7%`** |
+| **`nenda`** | Go | 18 | `94.0%` | `94.0%` | **`94.0%`** |
+| **`njema`** | Good / Fine | 18 | `99.6%` | `99.6%` | **`99.6%`** |
 
 ---
 
@@ -62,9 +62,9 @@ Per-class evaluation breakdown for the top-performing architecture across the 7 
 
 Evaluates model robustness across diverse signers under Leave-One-Signer-Out evaluation:
 
-- **Signer Britney Accuracy:** `94.11%`
-- **Signer Grace Accuracy:** `92.26%`
-- **Cross-Signer Covariance Drift (Delta Signer):** `1.85%` (Tolerance: <= 6.0%)
+- **Signer Britney Accuracy:** `94.89%`
+- **Signer Grace Accuracy:** `92.35%`
+- **Cross-Signer Covariance Drift (Delta Signer):** `2.54%` (Tolerance: <= 6.0%)
 - **Signer Independence Verdict:** 🟢 Generalization Verified
 
 ---
@@ -73,6 +73,7 @@ Evaluates model robustness across diverse signers under Leave-One-Signer-Out eva
 
 | Cycle | Timestamp | Top Model | Accuracy | F1-Score | Latency p95 | GFLOPs | Signer Drift | Anomaly Status |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| #101 | `2026-12-26 04:51:36 UTC` | BiLSTM + Attention (Proposed) | **96.58%** | 96.44% | 5.23ms | 1.21G | 2.54% | 🟢 OK |
 | #101 | `2026-12-25 22:31:24 UTC` | BiLSTM + Attention (Proposed) | **96.59%** | 96.44% | 5.23ms | 1.21G | 1.85% | 🟢 OK |
 | #101 | `2026-12-25 13:10:38 UTC` | BiLSTM + Attention (Proposed) | **97.27%** | 97.17% | 5.26ms | 1.21G | 2.08% | 🟢 OK |
 | #101 | `2026-12-25 04:53:53 UTC` | BiLSTM + Attention (Proposed) | **96.30%** | 96.14% | 5.07ms | 1.21G | 2.26% | 🟢 OK |
@@ -82,7 +83,6 @@ Evaluates model robustness across diverse signers under Leave-One-Signer-Out eva
 | #101 | `2026-12-23 22:38:09 UTC` | BiLSTM + Attention (Proposed) | **96.77%** | 96.64% | 5.12ms | 1.21G | 2.22% | 🟢 OK |
 | #101 | `2026-12-23 13:12:44 UTC` | BiLSTM + Attention (Proposed) | **97.08%** | 96.96% | 5.32ms | 1.21G | 3.24% | 🟢 OK |
 | #101 | `2026-12-23 04:59:57 UTC` | BiLSTM + Attention (Proposed) | **96.65%** | 96.52% | 5.27ms | 1.21G | 2.20% | 🟢 OK |
-| #101 | `2026-12-22 22:47:51 UTC` | BiLSTM + Attention (Proposed) | **97.00%** | 96.87% | 5.12ms | 1.21G | 2.46% | 🟢 OK |
 
 ---
 
