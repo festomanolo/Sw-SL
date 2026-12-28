@@ -1,1 +1,1 @@
-perf(eval): cycle #101 — BiLSTM+Attn: 96.79% | p95 latency: 5.19ms (RTF: 0.0022) | 1.21 GFLOPs | seed 5108 [skip ci]
+perf(eval): cycle #101 — BiLSTM+Attn: 96.88% | p95 latency: 5.28ms (RTF: 0.0022) | 1.21 GFLOPs | seed 4558 [skip ci]
