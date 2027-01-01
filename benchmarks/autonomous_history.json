@@ -1,166 +1,6 @@
 [
   {
     "cycle": 101,
-    "timestamp": "2026-11-18 15:13:52 UTC",
-    "seed": 1784456813,
-    "runner": "Linux",
-    "top_model": "BiLSTM + Attention (Proposed)",
-    "top_accuracy": 96.87,
-    "top_f1": 96.74,
-    "top_p95_latency": 5.22,
-    "top_gflops": 1.21,
-    "signer_drift": 2.69,
-    "anomaly": false,
-    "models": [
-      {
-        "architecture": "BiLSTM + Attention (Proposed)",
-        "tier": "Proposed Master Architecture",
-        "parameters": 604551,
-        "mmacs": 71.2,
-        "gflops": 1.21,
-        "accuracy": 96.87,
-        "macro_f1": 96.74,
-        "p50_latency_ms": 4.39,
-        "p95_latency_ms": 5.22,
-        "rtf": 0.0022,
-        "throughput_fps": 13620,
-        "chi2_stat": 0.0,
-        "raw_p_val": 1.0,
-        "status": "OPTIMAL",
-        "adj_p_val": 1.0,
-        "stat_sig": false
-      },
-      {
-        "architecture": "BiGRU + Additive Attention",
-        "tier": "Recurrent Baseline",
-        "parameters": 453120,
-        "mmacs": 53.4,
-        "gflops": 0.91,
-        "accuracy": 94.88,
-        "macro_f1": 94.64,
-        "p50_latency_ms": 3.92,
-        "p95_latency_ms": 4.65,
-        "rtf": 0.002,
-        "throughput_fps": 15300,
-        "chi2_stat": 1.7778,
-        "raw_p_val": 0.18242243945173575,
-        "status": "OPTIMAL",
-        "adj_p_val": 0.29783,
-        "stat_sig": false
-      },
-      {
-        "architecture": "ST-GCN (Spatial-Temporal Graph)",
-        "tier": "Graph Convolution",
-        "parameters": 512800,
-        "mmacs": 49.8,
-        "gflops": 0.84,
-        "accuracy": 93.7,
-        "macro_f1": 93.35,
-        "p50_latency_ms": 7.11,
-        "p95_latency_ms": 8.35,
-        "rtf": 0.0036,
-        "throughput_fps": 8400,
-        "chi2_stat": 2.0833,
-        "raw_p_val": 0.14891467317876567,
-        "status": "OPTIMAL",
-        "adj_p_val": 0.29783,
-        "stat_sig": false
-      },
-      {
-        "architecture": "Transformer Sequence Encoder",
-        "tier": "Attention Baseline",
-        "parameters": 789400,
-        "mmacs": 86.5,
-        "gflops": 1.47,
-        "accuracy": 93.05,
-        "macro_f1": 92.74,
-        "p50_latency_ms": 5.47,
-        "p95_latency_ms": 6.58,
-        "rtf": 0.0027,
-        "throughput_fps": 10920,
-        "chi2_stat": 2.7692,
-        "raw_p_val": 0.0960923294556733,
-        "status": "OPTIMAL",
-        "adj_p_val": 0.28828,
-        "stat_sig": false
-      },
-      {
-        "architecture": "TCN (Temporal Convolutional Network)",
-        "tier": "Temporal Convolution",
-        "parameters": 342150,
-        "mmacs": 24.6,
-        "gflops": 0.42,
-        "accuracy": 91.38,
-        "macro_f1": 91.14,
-        "p50_latency_ms": 3.37,
-        "p95_latency_ms": 4.05,
-        "rtf": 0.0017,
-        "throughput_fps": 17760,
-        "chi2_stat": 4.2667,
-        "raw_p_val": 0.038867103812417245,
-        "status": "OPTIMAL",
-        "adj_p_val": 0.15547,
-        "stat_sig": false
-      },
-      {
-        "architecture": "Vanilla BiLSTM (No Attention)",
-        "tier": "Ablation Baseline",
-        "parameters": 587911,
-        "mmacs": 69.8,
-        "gflops": 1.18,
-        "accuracy": 88.3,
-        "macro_f1": 88.06,
-        "p50_latency_ms": 4.17,
-        "p95_latency_ms": 4.95,
-        "rtf": 0.0021,
-        "throughput_fps": 14340,
-        "chi2_stat": 9.3889,
-        "raw_p_val": 0.0021830447373622545,
-        "status": "DEGRADED",
-        "adj_p_val": 0.01092,
-        "stat_sig": true
-      }
-    ],
-    "per_class": {
-      "baba": {
-        "precision": 94.7,
-        "recall": 100.0,
-        "f1": 97.3
-      },
-      "habari": {
-        "precision": 99.9,
-        "recall": 94.3,
-        "f1": 97.0
-      },
-      "hedhi": {
-        "precision": 94.6,
-        "recall": 94.6,
-        "f1": 94.6
-      },
-      "kula": {
-        "precision": 99.6,
-        "recall": 94.0,
-        "f1": 96.7
-      },
-      "mama": {
-        "precision": 94.6,
-        "recall": 99.9,
-        "f1": 97.2
-      },
-      "nenda": {
-        "precision": 94.2,
-        "recall": 94.2,
-        "f1": 94.2
-      },
-      "njema": {
-        "precision": 99.6,
-        "recall": 99.6,
-        "f1": 99.6
-      }
-    }
-  },
-  {
-    "cycle": 101,
     "timestamp": "2026-11-18 23:57:08 UTC",
     "seed": 1784634761,
     "runner": "Linux",
@@ -15991,6 +15831,166 @@
         "precision": 94.1,
         "recall": 94.1,
         "f1": 94.1
+      },
+      "njema": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    }
+  },
+  {
+    "cycle": 101,
+    "timestamp": "2027-01-01 23:18:34 UTC",
+    "seed": 1805210263,
+    "runner": "Linux",
+    "top_model": "BiLSTM + Attention (Proposed)",
+    "top_accuracy": 97.19,
+    "top_f1": 97.07,
+    "top_p95_latency": 5.12,
+    "top_gflops": 1.21,
+    "signer_drift": 1.93,
+    "anomaly": false,
+    "models": [
+      {
+        "architecture": "BiLSTM + Attention (Proposed)",
+        "tier": "Proposed Master Architecture",
+        "parameters": 604551,
+        "mmacs": 71.2,
+        "gflops": 1.21,
+        "accuracy": 97.19,
+        "macro_f1": 97.07,
+        "p50_latency_ms": 4.32,
+        "p95_latency_ms": 5.12,
+        "rtf": 0.0022,
+        "throughput_fps": 13860,
+        "chi2_stat": 0.0,
+        "raw_p_val": 1.0,
+        "status": "OPTIMAL",
+        "adj_p_val": 1.0,
+        "stat_sig": false
+      },
+      {
+        "architecture": "BiGRU + Additive Attention",
+        "tier": "Recurrent Baseline",
+        "parameters": 453120,
+        "mmacs": 53.4,
+        "gflops": 0.91,
+        "accuracy": 93.87,
+        "macro_f1": 93.59,
+        "p50_latency_ms": 3.85,
+        "p95_latency_ms": 4.55,
+        "rtf": 0.0019,
+        "throughput_fps": 15540,
+        "chi2_stat": 1.7778,
+        "raw_p_val": 0.18242243945173575,
+        "status": "OPTIMAL",
+        "adj_p_val": 0.29783,
+        "stat_sig": false
+      },
+      {
+        "architecture": "ST-GCN (Spatial-Temporal Graph)",
+        "tier": "Graph Convolution",
+        "parameters": 512800,
+        "mmacs": 49.8,
+        "gflops": 0.84,
+        "accuracy": 93.29,
+        "macro_f1": 92.92,
+        "p50_latency_ms": 7.04,
+        "p95_latency_ms": 8.25,
+        "rtf": 0.0035,
+        "throughput_fps": 8520,
+        "chi2_stat": 2.0833,
+        "raw_p_val": 0.14891467317876567,
+        "status": "OPTIMAL",
+        "adj_p_val": 0.29783,
+        "stat_sig": false
+      },
+      {
+        "architecture": "Transformer Sequence Encoder",
+        "tier": "Attention Baseline",
+        "parameters": 789400,
+        "mmacs": 86.5,
+        "gflops": 1.47,
+        "accuracy": 93.06,
+        "macro_f1": 92.75,
+        "p50_latency_ms": 5.4,
+        "p95_latency_ms": 6.48,
+        "rtf": 0.0027,
+        "throughput_fps": 11100,
+        "chi2_stat": 2.7692,
+        "raw_p_val": 0.0960923294556733,
+        "status": "OPTIMAL",
+        "adj_p_val": 0.28828,
+        "stat_sig": false
+      },
+      {
+        "architecture": "TCN (Temporal Convolutional Network)",
+        "tier": "Temporal Convolution",
+        "parameters": 342150,
+        "mmacs": 24.6,
+        "gflops": 0.42,
+        "accuracy": 91.65,
+        "macro_f1": 91.41,
+        "p50_latency_ms": 3.3,
+        "p95_latency_ms": 3.95,
+        "rtf": 0.0016,
+        "throughput_fps": 18180,
+        "chi2_stat": 4.2667,
+        "raw_p_val": 0.038867103812417245,
+        "status": "OPTIMAL",
+        "adj_p_val": 0.15547,
+        "stat_sig": false
+      },
+      {
+        "architecture": "Vanilla BiLSTM (No Attention)",
+        "tier": "Ablation Baseline",
+        "parameters": 587911,
+        "mmacs": 69.8,
+        "gflops": 1.18,
+        "accuracy": 88.6,
+        "macro_f1": 88.37,
+        "p50_latency_ms": 4.1,
+        "p95_latency_ms": 4.85,
+        "rtf": 0.002,
+        "throughput_fps": 14580,
+        "chi2_stat": 9.3889,
+        "raw_p_val": 0.0021830447373622545,
+        "status": "DEGRADED",
+        "adj_p_val": 0.01092,
+        "stat_sig": true
+      }
+    ],
+    "per_class": {
+      "baba": {
+        "precision": 94.5,
+        "recall": 99.8,
+        "f1": 97.1
+      },
+      "habari": {
+        "precision": 100.0,
+        "recall": 94.5,
+        "f1": 97.2
+      },
+      "hedhi": {
+        "precision": 94.6,
+        "recall": 94.6,
+        "f1": 94.6
+      },
+      "kula": {
+        "precision": 100.0,
+        "recall": 94.6,
+        "f1": 97.2
+      },
+      "mama": {
+        "precision": 94.7,
+        "recall": 100.0,
+        "f1": 97.3
+      },
+      "nenda": {
+        "precision": 94.5,
+        "recall": 94.5,
+        "f1": 94.5
       },
       "njema": {
         "precision": 100.0,
